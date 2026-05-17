@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIN WASH – Motor Bersih, Kinclong, dan Terawat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --black:#030407;--deep:#080b10;--navy:#0b1424;--blue:#0f3460;--blue-mid:#1a4a8a;
+  --neon:#00e5ff;--neon-dim:rgba(0,229,255,.18);--neon-glow:0 0 24px rgba(0,229,255,.75),0 0 70px rgba(0,229,255,.3),0 0 120px rgba(0,229,255,.1);
+  --white:#f0f4ff;--white-dim:rgba(240,244,255,.65);--white-faint:rgba(240,244,255,.08);
+  --border:rgba(0,229,255,.22);--card-bg:rgba(10,18,36,.9);--transition:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--deep)}::-webkit-scrollbar-thumb{background:var(--neon);border-radius:3px}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+
+/* NAVBAR */
+nav{position:absolute;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:14px 6%;background:rgba(4,5,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,229,255,.22)}
+
+.nav-logo{font-family:'Bebas Neue',sans-serif;letter-spacing:5px;line-height:1;display:flex;flex-direction:column}
+.nav-logo .l1{font-size:1.5rem;color:var(--white)}
+.nav-logo .l2{font-size:1.5rem;color:var(--neon)}
+.nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+.nav-links a{color:var(--white-dim);font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s;position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--neon);transform:scaleX(0);transition:transform .3s var(--transition);transform-origin:left}
+.nav-links a:hover{color:var(--white)}.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{background:var(--neon);color:var(--black)!important;padding:9px 22px;border-radius:3px;font-weight:800!important;letter-spacing:1px!important;white-space:nowrap;line-height:1;transition:box-shadow .3s,transform .2s!important}
+.nav-cta:hover{box-shadow:0 0 28px rgba(0,229,255,.85),0 0 60px rgba(0,229,255,.3);transform:translateY(-2px)}.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--neon);border-radius:2px;display:block;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(5,6,8,.97);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:6px;color:var(--white);transition:color .3s}
+.mobile-menu a:hover{color:var(--neon)}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,6,8,.97) 0%,rgba(10,12,18,.88) 50%,rgba(13,22,40,.92) 100%),url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=1600&auto=format') center/cover no-repeat;z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);background-size:60px 60px;z-index:1}
+.hero-orb{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.18) 0%,rgba(15,52,96,.12) 50%,transparent 70%);top:-150px;right:-150px;z-index:1;animation:orbFloat 8s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,40px) scale(1.05)}}
+.hero-content{position:relative;z-index:2;padding:80px 6% 0;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--neon-dim);border:1px solid var(--border);border-radius:100px;padding:6px 16px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);margin-bottom:26px;opacity:0;animation:fadeUp .8s var(--transition) .2s forwards}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--neon);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);line-height:.95;letter-spacing:4px;color:var(--white);opacity:0;animation:fadeUp .9s var(--transition) .4s forwards;text-shadow:0 0 60px rgba(0,229,255,.15)}
+.hero-title span{color:var(--neon);display:block;text-shadow:0 0 40px rgba(0,229,255,.5),0 0 80px rgba(0,229,255,.2)}
+.hero-tagline{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--white-dim);margin:24px 0 40px;font-weight:300;max-width:500px;opacity:0;animation:fadeUp .9s var(--transition) .6s forwards}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s var(--transition) .8s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--neon);color:var(--black);padding:14px 32px;border-radius:2px;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;border:2px solid var(--neon);cursor:pointer;transition:box-shadow .3s,transform .25s}
+.btn-primary:hover{box-shadow:var(--neon-glow);transform:translateY(-3px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);padding:14px 32px;border-radius:2px;font-family:'Syne',sans-serif;font-weight:600;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;border:2px solid rgba(240,244,255,.25);cursor:pointer;transition:all .3s var(--transition)}
+.btn-outline:hover{border-color:var(--neon);color:var(--neon);transform:translateY(-3px)}
+.hero-stats{position:absolute;bottom:60px;left:6%;display:flex;gap:48px;z-index:2;opacity:0;animation:fadeUp .9s var(--transition) 1s forwards}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:1;color:var(--neon)}
+.stat-label{font-size:.75rem;color:var(--white-dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.hero-scroll{position:absolute;bottom:60px;right:6%;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;opacity:0;animation:fadeUp .9s var(--transition) 1.2s forwards}
+.hero-scroll span{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--white-dim);writing-mode:vertical-lr}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--neon),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.5);opacity:.5}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:80px 6%}
+.section-label{font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';width:36px;height:1.5px;background:linear-gradient(90deg,var(--neon),var(--blue-mid))}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);letter-spacing:2px;line-height:1.05;color:var(--white)}
+.section-title em{font-style:normal;color:var(--neon)}
+
+/* ABOUT */
+#about{background:var(--deep);position:relative;overflow:hidden}
+#about::before{content:'';position:absolute;top:-100px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.08) 0%,transparent 70%);pointer-events:none;z-index:0}
+#about .section-label,#about .section-title,#about .about-grid{position:relative;z-index:1}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.about-text p{color:var(--white-dim);font-size:1rem;line-height:1.75;margin-top:16px}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.feature-item{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px;transition:all .3s var(--transition)}
+.feature-item:hover{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.5);transform:translateX(6px);box-shadow:0 4px 20px rgba(0,229,255,.08)}
+.feature-icon{color:var(--neon);font-size:1rem;width:20px}
+.feature-text{font-size:.88rem;font-weight:500;color:var(--white)}
+.about-visual{position:relative}
+.about-img-wrap{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:var(--navy)}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--transition)}
+.about-img-wrap:hover img{transform:scale(1.04)}
+.about-badge{position:absolute;bottom:-20px;left:-20px;background:var(--neon);color:var(--black);padding:20px 24px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;z-index:2;border-radius:2px;box-shadow:0 10px 50px rgba(0,229,255,.55),0 0 80px rgba(0,229,255,.2)}
+.about-badge .num{font-size:2.8rem;line-height:1}
+.about-badge .txt{font-size:.7rem;line-height:1.3}
+
+/* SERVICES */
+#services{background:var(--black);position:relative}
+#services::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:56px}
+
+/* ORDER STATUS BANNER */
+.order-banner{display:none;align-items:center;gap:14px;padding:16px 24px;border-radius:6px;margin-top:24px;border:1px solid;font-size:.95rem;font-weight:600}
+.order-banner.full{display:flex;background:rgba(255,60,60,.1);border-color:rgba(255,60,60,.4);color:#ff6b6b}
+.order-banner.open{display:flex;background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.3);color:var(--neon)}
+.order-banner.closed{display:flex;background:rgba(255,140,0,.1);border-color:rgba(255,140,0,.35);color:#ffaa40}
+.order-banner i{font-size:1.3rem;flex-shrink:0}
+
+.service-card{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;overflow:hidden;position:relative;transition:all .4s var(--transition);backdrop-filter:blur(10px)}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--neon),#0066ff,var(--neon));transform:scaleX(0);transition:transform .4s var(--transition);transform-origin:left;box-shadow:0 0 12px rgba(0,229,255,.6)}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(0,212,255,.4);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(0,212,255,.08)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card.premium{border-color:rgba(0,229,255,.38);background:linear-gradient(145deg,rgba(10,18,36,.97),rgba(15,52,96,.5));box-shadow:0 0 40px rgba(0,229,255,.06)}
+.card-header{padding:32px 32px 24px;border-bottom:1px solid var(--border);position:relative}
+.card-badge{position:absolute;top:24px;right:24px;background:var(--neon-dim);border:1px solid var(--border);border-radius:100px;padding:4px 14px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon)}
+.card-icon{width:52px;height:52px;border-radius:4px;background:var(--neon-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--neon);margin-bottom:20px}
+.card-name{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:1px;color:var(--white);text-transform:uppercase}
+.card-price{margin-top:10px;font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--neon);letter-spacing:2px;line-height:1}
+.card-price span{font-size:1rem;color:var(--white-dim);font-family:'DM Sans',sans-serif;font-weight:300;letter-spacing:0}
+.card-body{padding:28px 32px 32px}
+.card-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.card-features li{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--white-dim)}
+.card-features li i{color:var(--neon);font-size:.85rem;width:16px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:linear-gradient(135deg,#25d366,#128c7e);color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;border:none;cursor:pointer;transition:all .3s var(--transition)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.35)}
+.btn-wa-disabled{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:rgba(100,100,100,.25);color:rgba(240,244,255,.4);font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;border:1px solid rgba(100,100,100,.2);cursor:not-allowed}
+
+/* HOW TO */
+#howto{background:var(--deep);position:relative;overflow:hidden}
+#howto::after{content:'';position:absolute;bottom:-60px;right:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.1) 0%,transparent 70%);pointer-events:none}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:64px;position:relative}
+.steps-grid::before{content:'';position:absolute;top:39px;left:calc(10% + 40px);right:calc(10% + 40px);height:2px;background:linear-gradient(90deg,transparent,var(--neon),var(--blue-mid),var(--neon),transparent);z-index:0;opacity:.75;box-shadow:0 0 10px rgba(0,229,255,.4)}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;position:relative;opacity:0;transform:translateY(30px);transition:all .6s var(--transition)}
+.step.visible{opacity:1;transform:translateY(0)}
+.step-num{width:80px;height:80px;border-radius:50%;background:var(--navy);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--neon);position:relative;z-index:1;margin-bottom:24px;transition:all .3s}
+.step:hover .step-num{background:rgba(0,229,255,.18);border-color:var(--neon);box-shadow:0 0 28px rgba(0,229,255,.8),0 0 60px rgba(0,229,255,.3);transform:scale(1.12)}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--white);margin-bottom:8px}
+.step-desc{font-size:.78rem;color:var(--white-dim);line-height:1.6}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--black)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px}
+.testi-card{background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:32px;position:relative;backdrop-filter:blur(10px);transition:all .3s var(--transition);opacity:0;transform:translateY(20px)}
+.testi-card.visible{opacity:1;transform:translateY(0)}
+.testi-card:hover{border-color:rgba(0,229,255,.5);transform:translateY(-6px);box-shadow:0 16px 60px rgba(0,0,0,.5),0 0 30px rgba(0,229,255,.08)}
+.testi-quote{position:absolute;top:20px;right:24px;font-size:3rem;color:var(--neon);opacity:.15;font-family:Georgia,serif;line-height:1}
+.testi-stars{color:#ffd700;font-size:.85rem;letter-spacing:2px;margin-bottom:16px}
+.testi-text{font-size:.95rem;color:var(--white-dim);line-height:1.7;margin-bottom:24px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--blue));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--black)}
+.testi-name{font-weight:600;font-size:.9rem;color:var(--white)}
+
+/* TESTIMONI FORM */
+.testi-form-wrap{margin-top:48px;background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:36px;backdrop-filter:blur(10px)}
+.testi-form-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);margin-bottom:6px;letter-spacing:.5px}
+.testi-form-sub{font-size:.85rem;color:var(--white-dim);margin-bottom:28px}
+.star-rating{display:flex;gap:6px;margin-bottom:8px}
+.star-rating i{font-size:1.6rem;color:rgba(255,215,0,.25);cursor:pointer;transition:color .2s,transform .15s}
+.star-rating i:hover,.star-rating i.active{color:#ffd700}
+.star-rating i:hover{transform:scale(1.2)}
+.rating-label{font-size:.78rem;color:var(--white-dim);margin-bottom:20px;min-height:18px;letter-spacing:.5px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon)}
+.form-group input,.form-group textarea{background:var(--white-faint);border:1px solid var(--border);border-radius:4px;padding:12px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9rem;transition:border-color .3s;resize:none;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--neon)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(240,244,255,.3)}
+.btn-submit-testi{display:inline-flex;align-items:center;gap:10px;background:var(--neon);color:var(--black);padding:13px 30px;border-radius:3px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s var(--transition);margin-top:8px}
+.btn-submit-testi:hover{box-shadow:var(--neon-glow);transform:translateY(-2px)}
+.testi-success{display:none;align-items:center;gap:12px;padding:14px 18px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);border-radius:4px;color:var(--neon);font-size:.9rem;font-weight:600;margin-top:16px}
+
+/* CONTACT */
+#contact{background:linear-gradient(135deg,var(--deep) 0%,var(--navy) 100%);position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.12) 0%,transparent 70%);bottom:-200px;right:-100px;pointer-events:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px;position:relative;z-index:1}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;align-items:center;gap:20px;padding:20px 24px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px;transition:all .3s var(--transition)}
+.contact-item:hover{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.5);transform:translateX(8px);box-shadow:0 4px 20px rgba(0,229,255,.08)}
+.contact-item-icon{width:44px;height:44px;border-radius:4px;background:var(--neon-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--neon);flex-shrink:0}
+.contact-item-label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--neon);margin-bottom:4px}
+.contact-item-value{font-weight:500;font-size:.95rem}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.social-card{display:flex;align-items:center;gap:14px;padding:20px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px;font-size:.88rem;font-weight:500;color:var(--white);transition:all .3s var(--transition)}
+.social-card:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.4)}
+.social-icon{font-size:1.4rem}
+.social-card.ig .social-icon{color:#e1306c}
+.social-card.tk .social-icon{color:#69c9d0}
+.social-card.wa .social-icon{color:#25d366}
+.map-wrap{border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--white-dim);font-size:.85rem;text-align:center;padding:32px 20px;min-height:320px;flex-direction:column;gap:12px}
+.map-icon{font-size:2.5rem;color:var(--neon)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid var(--border);padding:60px 6% 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:4px;color:var(--white);margin-bottom:16px}
+.footer-brand .logo span{color:var(--neon)}
+.footer-brand p{font-size:.9rem;color:var(--white-dim);line-height:1.7;max-width:300px}
+.footer-links h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:20px}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:var(--white-dim);font-size:.88rem;transition:color .3s}
+.footer-links a:hover{color:var(--neon)}
+.footer-links ul li{font-size:.88rem;color:var(--white-dim)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:.8rem;color:var(--white-dim)}
+.footer-copy span{color:var(--neon)}
+.jam-ops{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--white-dim)}
+.jam-ops i{color:var(--neon)}
+
+/* FLOATING WA */
+.float-wa{position:fixed;bottom:28px;right:28px;z-index:9998;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.float-wa-label{background:rgba(5,6,8,.9);border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:.76rem;color:var(--white-dim);white-space:nowrap;pointer-events:none}
+.float-wa-btn{width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 6px 30px rgba(37,211,102,.5);transition:all .3s var(--transition);animation:waBounce 3s ease-in-out infinite;position:relative}
+.float-wa-btn:hover{transform:scale(1.1)!important;box-shadow:0 10px 40px rgba(37,211,102,.7)}
+@keyframes waBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float-wa-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--neon);border:2px solid var(--black);animation:pulse 2s infinite;box-shadow:0 0 8px rgba(0,229,255,.8)}
+
+
+/* DELETE TESTI */
+.testi-delete{position:absolute;top:12px;left:14px;width:26px;height:26px;border-radius:50%;background:rgba(255,80,80,.15);border:1px solid rgba(255,80,80,.3);color:#ff6b6b;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;z-index:5;opacity:0;pointer-events:none}
+body.admin-mode .testi-card:hover .testi-delete{opacity:1;pointer-events:auto}
+.testi-delete:hover{background:rgba(255,80,80,.4);border-color:rgba(255,80,80,.7);transform:scale(1.15)}
+
+
+/* GALERI SECTION */
+.gallery-section{background:var(--deep);padding:56px 0 0;border-top:1px solid var(--border)}
+.gallery-header{padding:0 6% 40px}
+.gallery-label{display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:12px}
+.gallery-label-line{width:28px;height:1px;background:var(--neon)}
+.gallery-title-txt{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:2px;color:var(--white)}
+.gallery-title-txt em{font-style:normal;color:var(--neon)}
+.gallery-sub{font-size:.88rem;color:var(--white-dim);margin-top:8px}
+.gallery-empty{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 6%;color:var(--white-dim);border-top:1px solid var(--border)}
+.gallery-empty i{font-size:2.5rem;color:rgba(0,212,255,.3)}
+.gallery-empty p{font-size:.9rem}
+
+/* PHOTO STRIP */
+.photo-strip{overflow:hidden;background:var(--deep);padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative}
+.photo-strip::before,.photo-strip::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.photo-strip::before{left:0;background:linear-gradient(to right,var(--deep),transparent)}
+.photo-strip::after{right:0;background:linear-gradient(to left,var(--deep),transparent)}
+.photo-strip-track{display:flex;gap:12px;padding:16px 0;animation:stripScroll 32s linear infinite;width:max-content;min-width:100%}
+.photo-strip-track:hover{animation-play-state:paused}
+.ps-item{width:260px;height:175px;border-radius:6px;overflow:hidden;flex-shrink:0;border:1px solid rgba(0,229,255,.25);position:relative}
+.ps-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:brightness(.88) saturate(1.1)}
+.ps-item:hover img{transform:scale(1.07);filter:brightness(1) saturate(1.3)}
+@keyframes stripScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ADMIN GALERI */
+.admin-gallery-wrap{padding:16px 0 0}
+.admin-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;max-height:240px;overflow-y:auto}
+.admin-gal-item{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/2;border:1px solid var(--border);background:var(--navy)}
+.admin-gal-item img{width:100%;height:100%;object-fit:cover}
+.admin-gal-remove{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:rgba(5,6,8,.85);border:1px solid rgba(255,80,80,.5);color:#ff6b6b;font-size:.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;opacity:0}
+.admin-gal-item:hover .admin-gal-remove{opacity:1}
+.admin-gal-remove:hover{background:rgba(255,80,80,.5);transform:scale(1.1)}
+.admin-testi-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px;gap:10px}
+.admin-testi-info{flex:1;min-width:0}
+.admin-testi-name{font-size:.82rem;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-testi-preview{font-size:.72rem;color:var(--white-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-testi-del{width:24px;height:24px;border-radius:50%;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.3);color:#ff6b6b;font-size:.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.admin-testi-del:hover{background:rgba(255,80,80,.35);transform:scale(1.1)}
+.admin-testi-empty{font-size:.8rem;color:var(--white-dim);padding:12px;text-align:center}
+.admin-gal-empty{grid-column:1/-1;text-align:center;padding:20px;color:var(--white-dim);font-size:.8rem}
+.admin-upload-btn{display:inline-flex;align-items:center;gap:8px;background:var(--neon-dim);border:1px solid var(--border);border-radius:4px;padding:10px 16px;color:var(--neon);font-size:.8rem;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .3s;width:100%;justify-content:center}
+.admin-upload-btn:hover{background:rgba(0,212,255,.15);border-color:rgba(0,212,255,.4)}
+#adminPhotoInput{display:none}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--transition),transform .7s var(--transition)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+/* ENHANCED SERVICE CARD */
+.service-card:hover{box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 60px rgba(0,212,255,.15),inset 0 1px 0 rgba(0,212,255,.12)}
+
+/* ====================================================
+   ADMIN PANEL — HANYA TERLIHAT SETELAH LOGIN ADMIN
+   ==================================================== */
+#adminTrigger{position:fixed;bottom:0;left:0;width:40px;height:40px;border-radius:0;background:transparent;border:none;z-index:9998;cursor:default;outline:none}
+#adminModal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(5,6,8,.85);backdrop-filter:blur(16px);align-items:center;justify-content:center}
+#adminModal.show{display:flex}
+.admin-box{background:#0d1628;border:1px solid rgba(0,212,255,.3);border-radius:8px;width:100%;max-width:460px;margin:16px;overflow:hidden}
+.admin-header{padding:20px 24px;border-bottom:1px solid rgba(0,212,255,.15);display:flex;align-items:center;justify-content:space-between}
+.admin-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--neon)}
+.admin-close{background:none;border:none;color:var(--white-dim);font-size:1.2rem;cursor:pointer;transition:color .2s;padding:4px}
+.admin-close:hover{color:var(--white)}
+.admin-body{padding:24px;max-height:calc(100vh - 120px);overflow-y:auto}
+.admin-login{display:flex;flex-direction:column;gap:14px}
+.admin-login input{background:var(--white-faint);border:1px solid var(--border);border-radius:4px;padding:12px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s}
+.admin-login input:focus{border-color:var(--neon)}
+.admin-login input::placeholder{color:rgba(240,244,255,.3)}
+.btn-admin-login{background:var(--neon);color:var(--black);border:none;border-radius:4px;padding:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:box-shadow .3s}
+.btn-admin-login:hover{box-shadow:var(--neon-glow)}
+.admin-err{font-size:.8rem;color:#ff6b6b;text-align:center;display:none}
+.admin-panel{display:none;flex-direction:column;gap:20px}
+.admin-panel.show{display:flex}
+.admin-section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--neon);margin-bottom:12px}
+.admin-status-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px;font-size:.88rem}
+.admin-status-row span{color:var(--white-dim)}
+.admin-status-val{font-weight:700;color:var(--neon)}
+.orders-list{display:flex;flex-direction:column;gap:8px}
+.order-slot{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px;font-size:.85rem;transition:background .2s}
+.order-slot.done{background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.2)}
+.order-slot label{display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--white-dim);font-weight:500}
+.order-slot input[type=checkbox]{width:16px;height:16px;accent-color:var(--neon);cursor:pointer}
+.order-slot .slot-status{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:100px}
+.slot-status.active{background:rgba(255,80,80,.15);color:#ff6b6b;border:1px solid rgba(255,80,80,.3)}
+.slot-status.done{background:rgba(0,212,255,.12);color:var(--neon);border:1px solid rgba(0,212,255,.25)}
+.admin-divider{height:1px;background:var(--border)}
+.close-toggle-wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--white-faint);border:1px solid var(--border);border-radius:4px}
+.close-toggle-wrap span{font-size:.88rem;color:var(--white-dim);font-weight:500}
+.toggle-switch{position:relative;width:46px;height:24px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{position:absolute;inset:0;background:rgba(255,140,0,.35);border:1px solid rgba(255,140,0,.4);border-radius:100px;cursor:pointer;transition:background .3s}
+.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .3s}
+.toggle-switch input:checked+.toggle-slider{background:rgba(255,80,80,.35);border-color:rgba(255,80,80,.5)}
+.toggle-switch input:checked+.toggle-slider::before{transform:translateX(22px)}
+.admin-logout{background:none;border:1px solid rgba(240,244,255,.15);border-radius:4px;padding:10px;color:var(--white-dim);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:'Syne',sans-serif;font-weight:600}
+.admin-logout:hover{border-color:rgba(255,80,80,.4);color:#ff6b6b}
+
+@media(max-width:900px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr;gap:40px}.about-visual{display:none}
+  .steps-grid{grid-template-columns:1fr 1fr;gap:32px}.steps-grid::before{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  section{padding:72px 5%}
+  .about-features{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .hero-stats,.hero-scroll{display:none}
+  .social-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="l1">VIN</span>
+    <span class="l2">WASH</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#howto">Cara Pesan</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#contact" class="nav-cta">Hubungi Kami</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">Tentang</a>
+  <a href="#services" onclick="toggleMenu()">Layanan</a>
+  <a href="#howto" onclick="toggleMenu()">Cara Pesan</a>
+  <a href="#testimonials" onclick="toggleMenu()">Testimoni</a>
+  <a href="#contact" onclick="toggleMenu()">Kontak</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Profesional &amp; Terpercaya</div>
+    <h1 class="hero-title">VIN <span>WASH</span></h1>
+    <p class="hero-tagline">Motor Bersih, Kinclong, dan Terawat Setiap Hari</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary"><i class="fa-solid fa-spray-can-sparkles"></i> Lihat Layanan</a>
+      <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20cuci%20motor" target="_blank" rel="noopener" class="btn-outline"><i class="fa-brands fa-whatsapp"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">500+</div><div class="stat-label">Pelanggan Puas</div></div>
+    <div><div class="stat-num">2</div><div class="stat-label">Jenis Layanan</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Hasil Bersih</div></div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">Siapa Kami</div>
+  <h2 class="section-title reveal reveal-delay-1">Tentang <em>VIN WASH</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-2">
+      <p>VIN WASH adalah usaha cuci motor profesional yang memberikan pelayanan terbaik dengan hasil bersih maksimal dan perawatan berkualitas. Kami menggunakan metode snow wash modern agar motor tetap bersih, kinclong, dan nyaman digunakan setiap hari.</p>
+      <div class="about-features">
+        <div class="feature-item"><i class="fa-solid fa-bolt feature-icon"></i><span class="feature-text">Pelayanan Cepat</span></div>
+        <div class="feature-item"><i class="fa-solid fa-star feature-icon"></i><span class="feature-text">Hasil Bersih Maksimal</span></div>
+        <div class="feature-item"><i class="fa-solid fa-tag feature-icon"></i><span class="feature-text">Harga Terjangkau</span></div>
+        <div class="feature-item"><i class="fa-solid fa-shield-halved feature-icon"></i><span class="feature-text">Perawatan Body Motor</span></div>
+        <div class="feature-item"><i class="fa-solid fa-couch feature-icon"></i><span class="feature-text">Tempat Nyaman</span></div>
+        <div class="feature-item"><i class="fa-solid fa-user-tie feature-icon"></i><span class="feature-text">Pengerjaan Profesional</span></div>
+      </div>
+    </div>
+    <div class="about-visual reveal reveal-delay-3">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&auto=format" alt="Cuci Motor VIN WASH" loading="lazy">
+      </div>
+      <div class="about-badge"><div class="num">VIN</div><div class="txt">WASH<br>PRO</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALERI FOTO HASIL CUCI — dikelola admin -->
+<div class="gallery-section" id="galeriSection">
+  <div class="gallery-header">
+    <div class="gallery-label"><span class="gallery-label-line"></span> Hasil Cuci Motor</div>
+    <div class="gallery-title-txt">Motor <em>Kinclong</em> Hasil VIN WASH</div>
+    <div class="gallery-sub">Lihat hasil nyata cuci motor oleh tim profesional kami</div>
+  </div>
+  <div class="photo-strip">
+    <div class="photo-strip-track" id="stripTrack">
+      <!-- Foto akan di-render oleh JS dari galeriPhotos[] -->
+    </div>
+  </div>
+  <div class="gallery-empty" id="galleryEmpty" style="display:none">
+    <i class="fa-solid fa-images"></i>
+    <p>Foto hasil cuci motor akan segera hadir</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">Menu Pilihan</div>
+  <h2 class="section-title reveal reveal-delay-1">Paket <em>Layanan</em></h2>
+
+  <!-- STATUS BANNER — dikendalikan JS -->
+  <div class="order-banner" id="orderBanner">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <span id="orderBannerText"></span>
+  </div>
+
+  <div class="services-grid">
+    <!-- CUCI BIASA SALJU -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="card-header">
+        <div class="card-badge">Populer</div>
+        <div class="card-icon"><i class="fa-solid fa-snowflake"></i></div>
+        <div class="card-name">Cuci Biasa Salju</div>
+        <div class="card-price">Rp15.000 <span>/ motor</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="card-features">
+          <li><i class="fa-solid fa-circle-check"></i> Snow wash busa salju</li>
+          <li><i class="fa-solid fa-circle-check"></i> Cuci body motor menyeluruh</li>
+          <li><i class="fa-solid fa-circle-check"></i> Bilas bersih sempurna</li>
+          <li><i class="fa-solid fa-circle-check"></i> Lap finishing halus</li>
+        </ul>
+        <div id="btnSlot1">
+          <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20Cuci%20Biasa%20Salju." target="_blank" rel="noopener" class="btn-wa">
+            <i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i> Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- CUCI PREMIUM -->
+    <div class="service-card premium reveal reveal-delay-2">
+      <div class="card-header">
+        <div class="card-badge">Premium</div>
+        <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+        <div class="card-name">Cuci Premium</div>
+        <div class="card-price">Rp25.000 <span>/ motor</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="card-features">
+          <li><i class="fa-solid fa-circle-check"></i> Snow wash busa salju</li>
+          <li><i class="fa-solid fa-circle-check"></i> Perawatan body motor detail</li>
+          <li><i class="fa-solid fa-circle-check"></i> Pengkilap body motor</li>
+          <li><i class="fa-solid fa-circle-check"></i> Finishing detail presisi</li>
+        </ul>
+        <div id="btnSlot2">
+          <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20Cuci%20Premium." target="_blank" rel="noopener" class="btn-wa">
+            <i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i> Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO -->
+<section id="howto">
+  <div class="section-label reveal">Mudah &amp; Cepat</div>
+  <h2 class="section-title reveal reveal-delay-1">Cara <em>Pemesanan</em></h2>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num"><i class="fa-solid fa-hand-pointer"></i></div><div class="step-title">Pilih Layanan</div><div class="step-desc">Pilih paket cuci yang sesuai kebutuhan motor Anda</div></div>
+    <div class="step"><div class="step-num"><i class="fa-brands fa-whatsapp"></i></div><div class="step-title">Klik Pesan WA</div><div class="step-desc">Tekan tombol Pesan via WhatsApp untuk menghubungi kami</div></div>
+    <div class="step"><div class="step-num"><i class="fa-solid fa-location-dot"></i></div><div class="step-title">Kirim Lokasi</div><div class="step-desc">Kirim lokasi atau datang langsung ke tempat kami</div></div>
+    <div class="step"><div class="step-num"><i class="fa-solid fa-gear"></i></div><div class="step-title">Motor Dicuci</div><div class="step-desc">Tim profesional VIN WASH mengerjakan dengan teliti</div></div>
+    <div class="step"><div class="step-num"><i class="fa-solid fa-motorcycle"></i></div><div class="step-title">Motor Kinclong</div><div class="step-desc">Motor Anda kembali bersih, kinclong, dan siap dikendarai</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Kata Mereka</div>
+  <h2 class="section-title reveal reveal-delay-1">Testimoni <em>Pelanggan</em></h2>
+  <div class="testi-grid" id="testiGrid">
+    <div class="testi-card reveal reveal-delay-1">
+      <button class="testi-delete" onclick="this.closest('.testi-card').remove()" title="Hapus testimoni"><i class="fa-solid fa-xmark"></i></button>
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Pelayanannya cepat dan hasilnya bersih banget. Motor saya yang udah kotor banget jadi kinclong lagi. Puas banget sama VIN WASH!</p>
+      <div class="testi-author"><div class="testi-avatar">FH</div><div><div class="testi-name">Fatahillah Habibi</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <button class="testi-delete" onclick="this.closest('.testi-card').remove()" title="Hapus testimoni"><i class="fa-solid fa-xmark"></i></button>
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Motor jadi kinclong seperti baru setelah cuci premium. Hasil kerjanya rapi dan detail banget. Sangat recommended!</p>
+      <div class="testi-author"><div class="testi-avatar">AY</div><div><div class="testi-name">Arya Yafi</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <button class="testi-delete" onclick="this.closest('.testi-card').remove()" title="Hapus testimoni"><i class="fa-solid fa-xmark"></i></button>
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Recommended buat cuci motor langganan! Harganya terjangkau, tempatnya bersih dan nyaman, plus hasilnya memuaskan banget.</p>
+      <div class="testi-author"><div class="testi-avatar">RA</div><div><div class="testi-name">Reyga Alamsyah</div></div></div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.4s">
+      <button class="testi-delete" onclick="this.closest('.testi-card').remove()" title="Hapus testimoni"><i class="fa-solid fa-xmark"></i></button>
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Snow wash-nya beda dari cuci motor biasa. Busa saljunya bikin motor bersih sampai sela-sela kecil. VIN WASH terbaik!</p>
+      <div class="testi-author"><div class="testi-avatar">VA</div><div><div class="testi-name">Virdhan Afianto</div></div></div>
+    </div>
+  </div>
+
+  <!-- FORM TESTIMONI -->
+  <div class="testi-form-wrap reveal" style="transition-delay:.2s">
+    <div class="testi-form-title">Bagikan Pengalaman Anda</div>
+    <div class="testi-form-sub">Sudah pernah cuci di VIN WASH? Yuk tinggalkan testimoni Anda!</div>
+    <div class="star-rating" id="starRating">
+      <i class="fa-solid fa-star" data-val="1"></i>
+      <i class="fa-solid fa-star" data-val="2"></i>
+      <i class="fa-solid fa-star" data-val="3"></i>
+      <i class="fa-solid fa-star" data-val="4"></i>
+      <i class="fa-solid fa-star" data-val="5"></i>
+    </div>
+    <div class="rating-label" id="ratingLabel">Pilih bintang kepuasan Anda</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="testiName">Nama</label>
+        <input type="text" id="testiName" placeholder="Nama Anda" maxlength="40">
+      </div>
+      <div class="form-group">
+        <label for="testiService">Layanan</label>
+        <input type="text" id="testiService" placeholder="Contoh: Cuci Premium" maxlength="40">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="testiMsg">Pesan Testimoni</label>
+      <textarea id="testiMsg" rows="3" placeholder="Ceritakan pengalaman Anda..."></textarea>
+    </div>
+    <button class="btn-submit-testi" onclick="submitTesti()"><i class="fa-solid fa-paper-plane"></i> Kirim Testimoni</button>
+    <div class="testi-success" id="testiSuccess"><i class="fa-solid fa-circle-check"></i> Terima kasih! Testimoni Anda telah terkirim.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Hubungi Kami</div>
+  <h2 class="section-title reveal reveal-delay-1">Kontak &amp; <em>Sosial Media</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal reveal-delay-2">
+      <a href="https://wa.me/6285648501782" class="contact-item" target="_blank" rel="noopener">
+        <div class="contact-item-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value">0856-4850-1782</div></div>
+      </a>
+      <a href="https://www.instagram.com/vinwash.official?igsh=c2N3b2Z3dGJocXJo" class="contact-item" target="_blank" rel="noopener">
+        <div class="contact-item-icon" style="color:#e1306c"><i class="fa-brands fa-instagram"></i></div>
+        <div><div class="contact-item-label">Instagram</div><div class="contact-item-value">Vin-Wash.Official</div></div>
+      </a>
+      <a href="https://www.tiktok.com/@vinwash.official?_r=1&_t=ZS-96R4lOdBfEm" class="contact-item" target="_blank" rel="noopener">
+        <div class="contact-item-icon" style="color:#69c9d0"><i class="fa-brands fa-tiktok"></i></div>
+        <div><div class="contact-item-label">TikTok</div><div class="contact-item-value">Vin-Wash.Official</div></div>
+      </a>
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div><div class="contact-item-label">Alamat</div><div class="contact-item-value">Jl. Kedung Klinter 5 No 22, Surabaya</div></div>
+      </div>
+      <div class="social-grid">
+        <a href="https://www.instagram.com/vinwash.official?igsh=c2N3b2Z3dGJocXJo" target="_blank" rel="noopener" class="social-card ig">
+          <i class="fa-brands fa-instagram social-icon"></i><span>Instagram</span>
+        </a>
+        <a href="https://www.tiktok.com/@vinwash.official?_r=1&_t=ZS-96R4lOdBfEm" target="_blank" rel="noopener" class="social-card tk">
+          <i class="fa-brands fa-tiktok social-icon"></i><span>TikTok</span>
+        </a>
+        <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20cuci%20motor" target="_blank" rel="noopener" class="social-card wa">
+          <i class="fa-brands fa-whatsapp social-icon"></i><span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="map-wrap">
+        <div class="map-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <p style="margin-bottom:8px;font-weight:600;color:var(--white)">VIN WASH</p>
+        <p>Jl. Kedung Klinter 5 No 22<br>Surabaya, Jawa Timur</p>
+        <a href="https://maps.app.goo.gl/ww3Fez2C9wnHzHPk9" target="_blank" rel="noopener" class="btn-primary" style="margin-top:20px;display:inline-flex;font-size:.78rem;padding:10px 20px"><i class="fa-solid fa-map"></i> Buka di Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">VIN <span>WASH</span></div>
+      <p>Usaha cuci motor profesional yang berkomitmen memberikan hasil terbaik dengan pelayanan ramah, cepat, dan harga terjangkau.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#about">Tentang Kami</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#howto">Cara Pesan</a></li>
+        <li><a href="#testimonials">Testimoni</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Jam Operasional</h4>
+      <ul>
+        <li style="color:var(--neon)">Senin – Jumat</li>
+        <li>08.00 – 17.00 WIB</li>
+        <li style="color:var(--neon);margin-top:8px">Sabtu – Minggu</li>
+        <li>07.00 – 16.00 WIB</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2025 <span>VIN WASH</span>. All Rights Reserved.</p>
+    <div class="jam-ops"><i class="fa-solid fa-clock"></i> Buka Setiap Hari</div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<div class="float-wa">
+  <div class="float-wa-label">Pesan Sekarang!</div>
+  <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20cuci%20motor" class="float-wa-btn" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+    <div class="float-wa-dot"></div>
+  </a>
+</div>
+
+<!-- ADMIN TRIGGER (invisible dot pojok kiri bawah) -->
+<button id="adminTrigger" onclick="openAdmin()" aria-label="admin"></button>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal">
+  <div class="admin-box">
+    <div class="admin-header">
+      <h3>VIN WASH — Admin</h3>
+      <button class="admin-close" onclick="closeAdmin()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="admin-body">
+
+      <!-- LOGIN FORM -->
+      <div id="adminLoginForm" class="admin-login">
+        <p style="font-size:.82rem;color:var(--white-dim);margin-bottom:4px">Masukkan password admin untuk lanjut.</p>
+        <input type="password" id="adminPass" placeholder="Password Admin" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="btn-admin-login" onclick="doLogin()">Masuk</button>
+        <div class="admin-err" id="adminErr">Password salah. Coba lagi.</div>
+      </div>
+
+      <!-- ADMIN PANEL (muncul setelah login) -->
+      <div id="adminPanel" class="admin-panel">
+
+        <div>
+          <div class="admin-section-title">Status Orderan</div>
+          <div class="admin-status-row">
+            <span>Orderan Aktif</span>
+            <span class="admin-status-val" id="adminActiveCount">0 / 5</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="admin-section-title">Centang Orderan Selesai</div>
+          <div class="orders-list" id="ordersList"></div>
+        </div>
+
+        <div class="admin-divider"></div>
+
+        <div>
+          <div class="admin-section-title">Tutup Orderan (Close)</div>
+          <div class="close-toggle-wrap">
+            <span>Mode TUTUP — tidak menerima orderan baru</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="closeToggle" onchange="toggleClose()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p style="font-size:.75rem;color:var(--white-dim);margin-top:8px;line-height:1.6">Aktifkan toggle ini saat Anda tidak bisa menerima orderan. Website akan otomatis menampilkan pesan tutup ke semua pengunjung.</p>
+        </div>
+
+        <div class="admin-divider"></div>
+
+        <div>
+          <div class="admin-section-title">Kelola Testimoni Pelanggan</div>
+          <p style="font-size:.75rem;color:var(--white-dim);margin-bottom:10px;line-height:1.6">Hapus testimoni yang tidak sesuai. Tombol silang juga muncul di card saat Anda login sebagai admin.</p>
+          <div id="adminTestiList" style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto"></div>
+        </div>
+
+        <div class="admin-divider"></div>
+
+        <div>
+          <div class="admin-section-title">Foto Hasil Cuci Motor</div>
+          <p style="font-size:.75rem;color:var(--white-dim);margin-bottom:10px;line-height:1.6">Tambahkan foto motor hasil cuci VIN WASH. Foto akan tampil di galeri website.</p>
+          <div class="admin-gallery-wrap">
+            <div class="admin-gallery-grid" id="adminGalGrid"></div>
+            <label class="admin-upload-btn" for="adminPhotoInput">
+              <i class="fa-solid fa-plus"></i> Tambah Foto Motor
+            </label>
+            <input type="file" id="adminPhotoInput" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+          </div>
+        </div>
+
+        <div class="admin-divider"></div>
+        <button class="admin-logout" onclick="doLogout()">Keluar dari Admin</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   STATE
+   ========================================================= */
+const MAX_ORDER = 5;
+// orders: array of 5 booleans — true = slot terisi/aktif
+let orders = [false,false,false,false,false];
+let isClosed = false;
+let adminLoggedIn = false;
+const ADMIN_PASSWORD = "vinwash2025"; // GANTI PASSWORD DI SINI
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+/* navbar static — tidak mengikuti scroll */
+
+function toggleMenu() {
+  const h = document.getElementById('hamburger');
+  const m = document.getElementById('mobileMenu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .step, .testi-card').forEach(el => revealObserver.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#' + current ? 'var(--neon)' : '';
+  });
+});
+
+/* =========================================================
+   ORDER STATUS — tampilan publik
+   ========================================================= */
+function activeCount() { return orders.filter(v => v).length; }
+
+function updatePublicUI() {
+  const banner = document.getElementById('orderBanner');
+  const bannerText = document.getElementById('orderBannerText');
+  const btn1 = document.getElementById('btnSlot1');
+  const btn2 = document.getElementById('btnSlot2');
+
+  const waBtn1 = `<a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20Cuci%20Biasa%20Salju." target="_blank" rel="noopener" class="btn-wa"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i> Pesan via WhatsApp</a>`;
+  const waBtn2 = `<a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20Cuci%20Premium." target="_blank" rel="noopener" class="btn-wa"><i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i> Pesan via WhatsApp</a>`;
+  const disabledBtn = `<div class="btn-wa-disabled"><i class="fa-solid fa-ban"></i> Tidak Bisa Pesan Saat Ini</div>`;
+
+  banner.className = 'order-banner';
+
+  if (isClosed) {
+    banner.classList.add('closed');
+    bannerText.textContent = '⚠️ Maaf, VIN WASH sedang tutup sementara dan tidak menerima orderan. Silakan hubungi kami nanti.';
+    btn1.innerHTML = disabledBtn;
+    btn2.innerHTML = disabledBtn;
+  } else if (activeCount() >= MAX_ORDER) {
+    banner.classList.add('full');
+    bannerText.textContent = '🔴 Mohon maaf, orderan cuci motor sedang penuh (5/5). Silakan hubungi kami atau coba lagi nanti.';
+    btn1.innerHTML = disabledBtn;
+    btn2.innerHTML = disabledBtn;
+  } else {
+    const sisa = MAX_ORDER - activeCount();
+    if (sisa <= 2) {
+      banner.classList.add('open');
+      bannerText.textContent = `✅ Masih tersedia ${sisa} slot orderan. Segera pesan sekarang!`;
+    }
+    btn1.innerHTML = waBtn1;
+    btn2.innerHTML = waBtn2;
+  }
+}
+
+/* =========================================================
+   ADMIN
+   ========================================================= */
+function openAdmin() { document.getElementById('adminModal').classList.add('show'); }
+function closeAdmin() {
+  document.getElementById('adminModal').classList.remove('show');
+  document.getElementById('adminPass').value = '';
+  document.getElementById('adminErr').style.display = 'none';
+}
+
+function doLogin() {
+  const pw = document.getElementById('adminPass').value;
+  if (pw === ADMIN_PASSWORD) {
+    adminLoggedIn = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('adminLoginForm').style.display = 'none';
+    const panel = document.getElementById('adminPanel');
+    panel.classList.add('show');
+    renderAdminPanel();
+  } else {
+    document.getElementById('adminErr').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  adminLoggedIn = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('adminLoginForm').style.display = 'flex';
+  document.getElementById('adminPanel').classList.remove('show');
+  document.getElementById('adminPass').value = '';
+  closeAdmin();
+}
+
+function renderAdminPanel() {
+  const list = document.getElementById('ordersList');
+  const count = activeCount();
+  document.getElementById('adminActiveCount').textContent = count + ' / ' + MAX_ORDER;
+  document.getElementById('closeToggle').checked = isClosed;
+  renderAdminGallery();
+  renderAdminTestiList();
+
+  list.innerHTML = '';
+  for (let i = 0; i < MAX_ORDER; i++) {
+    const done = orders[i];
+    const div = document.createElement('div');
+    div.className = 'order-slot' + (done ? ' done' : '');
+    div.innerHTML = `
+      <label>
+        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleOrder(${i})">
+        Orderan ${i + 1}
+      </label>
+      <span class="slot-status ${done ? 'done' : 'active'}">${done ? 'Selesai' : 'Aktif'}</span>
+    `;
+    list.appendChild(div);
+  }
+}
+
+function toggleOrder(idx) {
+  orders[idx] = !orders[idx];
+  renderAdminPanel();
+  updatePublicUI();
+}
+
+function toggleClose() {
+  isClosed = document.getElementById('closeToggle').checked;
+  updatePublicUI();
+}
+
+/* =========================================================
+   GALERI FOTO — dikelola admin
+   ========================================================= */
+let galeriPhotos = []; // array of {src: base64/url, name: string}
+
+function renderAdminTestiList() {
+  const container = document.getElementById('adminTestiList');
+  if (!container) return;
+  const cards = document.querySelectorAll('#testiGrid .testi-card');
+  container.innerHTML = '';
+  if (cards.length === 0) {
+    container.innerHTML = '<div class="admin-testi-empty">Belum ada testimoni pelanggan.</div>';
+    return;
+  }
+  cards.forEach((card, idx) => {
+    const nameEl = card.querySelector('.testi-name');
+    const textEl = card.querySelector('.testi-text');
+    const name = nameEl ? nameEl.textContent : 'Testimoni ' + (idx+1);
+    const preview = textEl ? textEl.textContent.slice(0,50) + '...' : '';
+    const row = document.createElement('div');
+    row.className = 'admin-testi-row';
+    row.innerHTML = `
+      <div class="admin-testi-info">
+        <div class="admin-testi-name">${name}</div>
+        <div class="admin-testi-preview">${preview}</div>
+      </div>
+      <button class="admin-testi-del" onclick="adminDeleteTesti(this)" title="Hapus testimoni">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    `;
+    // Simpan referensi ke card
+    row._testiCard = card;
+    container.appendChild(row);
+  });
+}
+
+function adminDeleteTesti(btn) {
+  const row = btn.closest('.admin-testi-row');
+  if (!row || !row._testiCard) return;
+  row._testiCard.remove();
+  row.remove();
+  renderAdminTestiList();
+}
+
+function renderGallery() {
+  const track = document.getElementById('stripTrack');
+  const emptyBox = document.getElementById('galleryEmpty');
+  if (!track) return;
+  track.innerHTML = '';
+
+  if (galeriPhotos.length === 0) {
+    if (emptyBox) emptyBox.style.display = 'flex';
+    document.querySelector('.photo-strip') && (document.querySelector('.photo-strip').style.display = 'none');
+    return;
+  }
+
+  if (emptyBox) emptyBox.style.display = 'none';
+  document.querySelector('.photo-strip') && (document.querySelector('.photo-strip').style.display = '');
+
+  // Buat minimal 8 item untuk scroll seamless
+  const repeat = Math.max(2, Math.ceil(16 / galeriPhotos.length));
+  const items = [];
+  for (let r = 0; r < repeat; r++) {
+    galeriPhotos.forEach(p => items.push(p));
+  }
+  items.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'ps-item';
+    div.innerHTML = `<img src="${p.src}" alt="${p.name}" loading="lazy">`;
+    track.appendChild(div);
+  });
+
+  // Sesuaikan durasi animasi dengan jumlah foto
+  const duration = Math.max(20, galeriPhotos.length * 5);
+  track.style.animationDuration = duration + 's';
+}
+
+function renderAdminGallery() {
+  const grid = document.getElementById('adminGalGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  if (galeriPhotos.length === 0) {
+    grid.innerHTML = '<div class="admin-gal-empty"><i class="fa-solid fa-image" style="font-size:1.4rem;color:rgba(0,212,255,.25);display:block;margin:0 auto 8px"></i>Belum ada foto. Tambah foto di bawah.</div>';
+    return;
+  }
+  galeriPhotos.forEach((p, idx) => {
+    const div = document.createElement('div');
+    div.className = 'admin-gal-item';
+    div.innerHTML = `
+      <img src="${p.src}" alt="${p.name}">
+      <button class="admin-gal-remove" onclick="removeGalleryPhoto(${idx})" title="Hapus foto">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function removeGalleryPhoto(idx) {
+  galeriPhotos.splice(idx, 1);
+  renderAdminGallery();
+  renderGallery();
+}
+
+function handlePhotoUpload(e) {
+  const files = Array.from(e.target.files);
+  if (!files.length) return;
+  let loaded = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      galeriPhotos.push({ src: ev.target.result, name: file.name });
+      loaded++;
+      if (loaded === files.length) {
+        renderAdminGallery();
+        renderGallery();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  // Reset input agar bisa upload file sama lagi
+  e.target.value = '';
+}
+
+// Tutup modal jika klik di luar box
+document.getElementById('adminModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+// Init
+updatePublicUI();
+renderGallery();
+
+/* =========================================================
+   STAR RATING
+   ========================================================= */
+let selectedRating = 0;
+const ratingLabels = {
+  1: '😞 Tidak Puas',
+  2: '😐 Kurang Puas',
+  3: '🙂 Cukup Puas',
+  4: '😊 Puas',
+  5: '🤩 Puas Sekali!'
+};
+
+document.querySelectorAll('#starRating i').forEach(star => {
+  star.addEventListener('mouseover', function() {
+    const val = +this.dataset.val;
+    document.querySelectorAll('#starRating i').forEach((s, idx) => {
+      s.style.color = idx < val ? '#ffd700' : 'rgba(255,215,0,.25)';
+    });
+    document.getElementById('ratingLabel').textContent = ratingLabels[val] || '';
+  });
+  star.addEventListener('mouseleave', function() {
+    document.querySelectorAll('#starRating i').forEach((s, idx) => {
+      s.style.color = idx < selectedRating ? '#ffd700' : 'rgba(255,215,0,.25)';
+    });
+    document.getElementById('ratingLabel').textContent = selectedRating ? ratingLabels[selectedRating] : 'Pilih bintang kepuasan Anda';
+  });
+  star.addEventListener('click', function() {
+    selectedRating = +this.dataset.val;
+    document.querySelectorAll('#starRating i').forEach((s, idx) => {
+      s.classList.toggle('active', idx < selectedRating);
+      s.style.color = idx < selectedRating ? '#ffd700' : 'rgba(255,215,0,.25)';
+    });
+    document.getElementById('ratingLabel').textContent = ratingLabels[selectedRating];
+  });
+});
+
+/* =========================================================
+   SUBMIT TESTIMONI
+   ========================================================= */
+function submitTesti() {
+  const name = document.getElementById('testiName').value.trim();
+  const service = document.getElementById('testiService').value.trim();
+  const msg = document.getElementById('testiMsg').value.trim();
+
+  if (!name) { alert('Nama tidak boleh kosong.'); return; }
+  if (!selectedRating) { alert('Pilih rating bintang terlebih dahulu.'); return; }
+  if (!msg) { alert('Pesan testimoni tidak boleh kosong.'); return; }
+
+  // Buat kartu testimoni baru
+  const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+  const stars = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+  const card = document.createElement('div');
+  card.className = 'testi-card visible';
+  card.style.borderColor = 'rgba(0,212,255,.35)';
+  card.innerHTML = `
+    <button class="testi-delete" onclick="this.closest('.testi-card').remove()" title="Hapus testimoni"><i class="fa-solid fa-xmark"></i></button>
+    <div class="testi-quote">&ldquo;</div>
+    <div class="testi-stars" style="color:#ffd700">${stars}</div>
+    <p class="testi-text">${msg.replace(/</g,'&lt;')}</p>
+    <div class="testi-author">
+      <div class="testi-avatar">${initials}</div>
+      <div>
+        <div class="testi-name">${name.replace(/</g,'&lt;')}</div>
+        ${service ? '<div style="font-size:.75rem;color:var(--neon);margin-top:2px">' + service.replace(/</g,'&lt;') + '</div>' : ''}
+      </div>
+    </div>
+  `;
+  document.getElementById('testiGrid').appendChild(card);
+  // Update admin testi list jika admin sedang login
+  if (adminLoggedIn) renderAdminTestiList();
+
+  // Reset form
+  document.getElementById('testiName').value = '';
+  document.getElementById('testiService').value = '';
+  document.getElementById('testiMsg').value = '';
+  selectedRating = 0;
+  document.querySelectorAll('#starRating i').forEach(s => { s.style.color = 'rgba(255,215,0,.25)'; s.classList.remove('active'); });
+  document.getElementById('ratingLabel').textContent = 'Pilih bintang kepuasan Anda';
+
+  // Tampilkan pesan sukses
+  const suc = document.getElementById('testiSuccess');
+  suc.style.display = 'flex';
+  setTimeout(() => { suc.style.display = 'none'; }, 4000);
+}
+</script>
+</body>
+</html>
